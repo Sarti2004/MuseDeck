@@ -11,6 +11,8 @@ namespace MuseDeck.Services;
 internal static partial class BridgeInstaller
 {
 	public const string FileName = "MuseDeckBridge.qml";
+
+	internal const string BundledFileName = "MuseDeckBridge.txt";
 	internal const string StateFileName = "BridgeState.js";
 
 	internal const string ExtensionUri = "musescore://extensions/v1/musedeckbridge/musedeckbridge.qml";
@@ -155,7 +157,7 @@ internal static partial class BridgeInstaller
 
 	private static void CopyBridge(int port, ILogger logger)
 	{
-		var bridge = Path.Combine(BundledDirectory, FileName);
+		var bridge = Path.Combine(BundledDirectory, BundledFileName);
 		var state = Path.Combine(BundledDirectory, StateFileName);
 		if (!File.Exists(bridge) || !File.Exists(state))
 		{

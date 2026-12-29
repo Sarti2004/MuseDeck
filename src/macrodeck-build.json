@@ -1,7 +1,7 @@
 {
   "version": 1,
   "include": [
-    "Bridge/MuseDeckBridge.qml",
+    "Bridge/MuseDeckBridge.txt",
     "Bridge/BridgeState.js"
   ],
   "targets": {

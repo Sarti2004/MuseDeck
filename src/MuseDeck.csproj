@@ -21,11 +21,9 @@
         <InternalsVisibleTo Include="MuseDeck.Tests" />
     </ItemGroup>
 
-    <!-- Action codes from MuseScore 4.7.8's src/app/configs/data/shortcuts*.xml and *uiactions.cpp,
-         without its developer and diagnostic ones, one per line. -->
+
     <ItemGroup>
         <EmbeddedResource Include="Services\DefaultCommands.txt" LogicalName="DefaultCommands.txt" />
-        <!-- Made by tools/palette-icons/build_icon_pack.py, together with the icon pack. -->
         <EmbeddedResource Include="Palettes\PaletteIcons.json" LogicalName="PaletteIcons.json" />
     </ItemGroup>
 
@@ -49,7 +47,7 @@
         <Content Include="manifest.json" CopyToOutputDirectory="PreserveNewest" />
         <Content Include="Assets\icon.svg" CopyToOutputDirectory="PreserveNewest" />
         <Content Include="Assets\icon.png" CopyToOutputDirectory="PreserveNewest" />
-        <Content Include="Bridge\MuseDeckBridge.qml" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="Bridge\MuseDeckBridge.txt" CopyToOutputDirectory="PreserveNewest" />
         <Content Include="Bridge\BridgeState.js" CopyToOutputDirectory="PreserveNewest" />
         <Content Include="..\CREDITS.md" Link="CREDITS.md" CopyToOutputDirectory="PreserveNewest" />
         <Content Include="..\licenses\*.txt" LinkBase="licenses" CopyToOutputDirectory="PreserveNewest" />
