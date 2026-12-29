@@ -1,17 +1,25 @@
 using MacroDeck.Plugin.Hosting;
 using MacroDeck.Plugin.Serilog;
-using MyPlugin;
+using Microsoft.Extensions.DependencyInjection;
+using MuseDeck;
+using MuseDeck.Palettes;
+using MuseDeck.Services;
 
 // Identity, description and icon are not set here: they come from manifest.json at the content root.
 var builder = MacroDeckPlugin.CreatePlugin(args);
 
-// Register your own services here (builder.Services.AddSingleton<...>()); PluginIntegration gets them
-// through its constructor.
+builder.Services
+	.AddSingleton<BridgeServer>()
+	.AddSingleton<BridgeLauncher>()
+	.AddSingleton<ShortcutCatalog>()
+	.AddSingleton<MuseScoreState>()
+	.AddSingleton<DeckSwitcher>();
 
 var plugin = builder
 	.UseMacroDeckLogging()
 	.UseLocalization(Strings.LocalizationCatalog)
 	.RegisterIntegration<PluginIntegration>()
+	.RegisterIntegration<MuseDeck.ScoreWidget.ScoreWidgetIntegration>()
 	.Build();
 
 await plugin.RunAsync();

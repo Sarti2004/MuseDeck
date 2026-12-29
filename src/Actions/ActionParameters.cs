@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace MyPlugin.Actions;
+namespace MuseDeck.Actions;
 
 internal static class ActionParameters
 {

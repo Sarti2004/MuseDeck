@@ -1,11 +1,10 @@
-using System.Text.Json;
 using MacroDeck.Localization;
 using MacroDeck.Sdk.Actions;
 using MacroDeck.Sdk.ConfigFlow;
+using MuseDeck.Actions;
 
-namespace MyPlugin.Integration;
+namespace MuseDeck.Integration;
 
-// A single-step settings page; the host draws the fields.
 internal sealed class SettingsConfigFlow(PluginSettings current) : IConfigFlow
 {
 	private const string SettingsStepId = "settings";
@@ -19,18 +18,17 @@ internal sealed class SettingsConfigFlow(PluginSettings current) : IConfigFlow
 		IConfigFlowContext context,
 		CancellationToken cancellationToken)
 	{
-		var greeting = Text(input, PluginSettings.Keys.Greeting);
-		if (string.IsNullOrEmpty(greeting))
+		var port = ActionParameters.ReadNumber(input, PluginSettings.Keys.Port, 0, 65535, 0);
+		if (!PluginSettings.IsValidPort(port))
 		{
-			var message = Strings.ConfigFlow.Errors.NoGreeting();
+			var message = Strings.ConfigFlow.Errors.InvalidPort();
 			return Task.FromResult(ConfigFlowResult.Error(
 				BuildSettingsStep(current),
 				message,
-				new Dictionary<string, LocalizedText> { [PluginSettings.Keys.Greeting] = message }));
+				new Dictionary<string, LocalizedText> { [PluginSettings.Keys.Port] = message }));
 		}
 
-		// Completing makes the host re-initialize the integration, which reads these values.
-		var settings = current with { Greeting = greeting };
+		var settings = current with { Port = port };
 		return Task.FromResult(ConfigFlowResult.Complete(
 			PluginSettings.Keys.EntryTitle,
 			settings.ToStrings().ToDictionary(pair => pair.Key, pair => ConfigFlowValue.Plain(pair.Value))));
@@ -43,17 +41,14 @@ internal sealed class SettingsConfigFlow(PluginSettings current) : IConfigFlow
 		Description = Strings.ConfigFlow.StepDescription(),
 		Fields =
 		[
-			ActionParameter.Text(
-				PluginSettings.Keys.Greeting,
-				label: Strings.ConfigFlow.Greeting.Label(),
-				description: Strings.ConfigFlow.Greeting.Description(),
-				placeholder: PluginSettings.DefaultGreeting,
-				defaultValue: settings.Greeting),
+			ActionParameter.Number(
+				PluginSettings.Keys.Port,
+				label: Strings.ConfigFlow.Port.Label(),
+				description: Strings.ConfigFlow.Port.Description(),
+				min: 1024,
+				max: 65535,
+				step: 1,
+				defaultValue: settings.Port),
 		],
 	};
-
-	private static string? Text(IReadOnlyDictionary<string, object?> input, string key) =>
-		input.TryGetValue(key, out var value)
-			? (value is JsonElement { ValueKind: JsonValueKind.String } text ? text.GetString() : value?.ToString())?.Trim()
-			: null;
 }

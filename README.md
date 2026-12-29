@@ -1,61 +1,34 @@
-# My Plugin
+<a href="https://macro-deck.app/store/com.sarti2004.musedeck"><img alt="Open in the Macro Deck Store" src="https://assets.macro-deck.app/branding/Open%20in%20the%20Macro%20Deck%20Store%20Badge%20Dark.png" height="56" align="right"></a>
 
-A starter template for Macro Deck 3 plugins. It builds and runs as-is, and includes one working example of each common feature:
+# MuseDeck
 
-| Feature | File |
+An unofficial extension to control MuseScore Studio 4.7+ from Macro Deck 3.
+
+## Actions
+
+| Action |  |
 |---|---|
-| Entry point and DI setup | [src/Program.cs](src/Program.cs) |
-| Integration (actions, variables, config flow) | [src/PluginIntegration.cs](src/PluginIntegration.cs) |
-| Example action with a parameter | [src/Actions/ShowGreetingAction.cs](src/Actions/ShowGreetingAction.cs) |
-| Settings page (config flow) | [src/Integration/SettingsConfigFlow.cs](src/Integration/SettingsConfigFlow.cs) |
-| Stored settings model | [src/PluginSettings.cs](src/PluginSettings.cs) |
-| Localized strings | [src/Localization/Strings.resx](src/Localization/Strings.resx) |
-| Plugin identity and permissions | [src/manifest.json](src/manifest.json) |
-| Packaging targets | [src/macrodeck-build.json](src/macrodeck-build.json) |
+| Run command | Runs a MuseScore command, e.g. `note-input`, `pad-note-4` or `action://undo`. |
+| Run plugin | Runs a MuseScore plugin chosen by name. The list shows the plugins enabled in MuseScore under Home → Plugins. |
+| Open recent file | Opens the score at a position (1–10) in MuseScore's recent files list. |
+| Show palettes | Opens the **MuseScore palettes** profile on the deck the button was pressed on. |
 
-## Starting a new plugin
+## Palettes Profile
 
-1. Rename the project, replacing `MyPlugin` everywhere:
-   - `src/MyPlugin.csproj` (the file name, `RootNamespace` and `UserSecretsId`)
-   - the `namespace` / `using` lines in `src/**/*.cs`
-   - the `MyPlugin.csproj` arguments in `src/macrodeck-build.json`
-   - the `executable` paths (`runtimes/<rid>/MyPlugin.dll`) in `src/manifest.json`
-2. Edit `src/manifest.json`: `id` (reverse-DNS, e.g. `com.yourname.your-plugin`), `name`, `version`, `description`, `homepage`, `repository` and `publisher`.
-3. Keep only the `permissions` you use. The template uses `host:variables` and `host:config`. Other features need others, e.g. `events:publish` and `host:event-bindings` for triggers, `host:messaging` for the plugin message channel.
-4. Replace `src/Assets/icon.svg` and `src/Assets/icon.png`.
-5. Update `LICENSE` and this README.
-6. Delete the example action, variable and setting you don't need.
+The **MuseScore palettes** profile mirrors the Palettes panel of the MuseScore window in use, including your own palettes and items, and leaving out hidden ones. Open a palette, then press an item to apply it to the selection in the score. **Exit** returns to where the deck was before.
 
-## Adding things
+## Widget
 
-- **An action**: add a class implementing `IActionDefinition` under `src/Actions/`, then add it to the `_actions` list in `PluginIntegration`.
-- **A variable**: add a `VariableDefinition` to `PluginVariables`, and handle its id in `ReadAsync` (and `SetValueAsync` if it is writable).
-- **A setting**: add a key to `PluginSettings.Keys` (and to `Keys.All`), a property to the record, and a field in `SettingsConfigFlow.BuildSettingsStep`.
-- **A string**: add a `<data>` entry to `Strings.resx`. A dotted key becomes a nested class: `Actions.ShowGreeting.Name` is `Strings.Actions.ShowGreeting.Name()`.
-- **Assets shipped with the plugin**: add a `<Content … CopyToOutputDirectory="PreserveNewest" />` item in the `.csproj`, and list the file under `include` in `macrodeck-build.json`.
-- **Other capabilities** (events, issues, folder views, widgets, custom UI): implement the matching provider interface from `MacroDeck.Sdk` (`IEventProvider`, `IIntegrationIssueProvider`, `IFolderViewProvider`, `IWidgetTypeProvider`, `IUiProvider`, `IUiConfigFlowProvider`, …) on `PluginIntegration`.
+**MuseScore score** shows the active window's score: title, composer, duration, page and bar counts, with Play, Stop, Note input and Palettes buttons. Palettes opens the **MuseScore palettes** profile on the deck it was pressed on.
 
-## Building and running
+## Settings
 
-```sh
-dotnet tool restore
-dotnet build src/MyPlugin.csproj
-```
+**Bridge port** (default `8094`): the port MuseDeck listens on. After changing it, MuseDeck rewrites the installed bridge; reopen MuseScore.
 
-To debug against a running Macro Deck, start the **Macro Deck - Real Host** launch profile ([src/Properties/launchSettings.json](src/Properties/launchSettings.json)). The plugin registers itself with the host at `http://127.0.0.1:8193`, and the credentials it receives are stored in `src/.macrodeck-dev-state/`, which is git-ignored.
+## Credits
 
-## Building against a local SDK build
-
-Every Macro Deck package version comes from `MacroDeckSdkVersion` in [Directory.Packages.props](Directory.Packages.props). To build against SDK packages you packed locally, put them in `local-feed/` (git-ignored) as a NuGet source and run:
-
-```sh
-dotnet build src/MyPlugin.csproj -p:MacroDeckSdkVersion=<version>
-```
-
-## Releasing
-
-Publishing a GitHub release runs [.github/workflows/release.yml](.github/workflows/release.yml), which builds the targets in `src/macrodeck-build.json` and publishes the plugin using the release tag as the version and the release notes as the changelog.
+The palette use symbols of [MuseScore Studio](https://github.com/musescore/MuseScore), and contains images made with the following fonts:  Leland, Bravura, Edwin, MusescoreIcon and FreeSans, not the font itself. They keep those fonts' licences; see [CREDITS.md](CREDITS.md).
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+MIT License, except for the palette icons. See [LICENSE](LICENSE).

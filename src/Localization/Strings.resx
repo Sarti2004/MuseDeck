@@ -16,28 +16,121 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Actions.ShowGreeting.Name" xml:space="preserve">
-    <value>Show greeting</value>
+  <data name="Actions.BridgeUnavailable" xml:space="preserve">
+    <value>No MuseScore window is connected. If no bridge is running, choose Plugins → MuseDeck Bridge in MuseScore.</value>
   </data>
-  <data name="Actions.ShowGreeting.Description" xml:space="preserve">
-    <value>Shows the greeting from the plugin settings as a notification.</value>
+  <data name="Actions.RunCommand.Name" xml:space="preserve">
+    <value>Run command</value>
   </data>
-  <data name="Actions.ShowGreeting.Repeat" xml:space="preserve">
-    <value>Repeat</value>
+  <data name="Actions.RunCommand.Description" xml:space="preserve">
+    <value>Runs a MuseScore action.</value>
+  </data>
+  <data name="Actions.RunCommand.Command.Label" xml:space="preserve">
+    <value>Command</value>
+  </data>
+  <data name="Actions.RunCommand.Command.Description" xml:space="preserve">
+    <value>A MuseScore action, e.g. note-input.</value>
+  </data>
+  <data name="Actions.RunCommand.Command.Placeholder" xml:space="preserve">
+    <value>note-input</value>
+  </data>
+  <data name="Actions.RunPlugin.Name" xml:space="preserve">
+    <value>Run plugin</value>
+  </data>
+  <data name="Actions.RunPlugin.Description" xml:space="preserve">
+    <value>Runs a MuseScore plugin.</value>
+  </data>
+  <data name="Actions.RunPlugin.Plugin.Label" xml:space="preserve">
+    <value>Plugin</value>
+  </data>
+  <data name="Actions.RunPlugin.Plugin.Description" xml:space="preserve">
+    <value>A plugin enabled in MuseScore under Home → Plugins.</value>
+  </data>
+  <data name="Actions.RunPlugin.Plugin.Placeholder" xml:space="preserve">
+    <value>Note Names</value>
+  </data>
+  <data name="Actions.RunPlugin.NotFound" xml:space="preserve">
+    <value>MuseScore has no plugin {name}.</value>
+  </data>
+  <data name="Actions.OpenRecentFile.Name" xml:space="preserve">
+    <value>Open recent file</value>
+  </data>
+  <data name="Actions.OpenRecentFile.Description" xml:space="preserve">
+    <value>Opens a score from MuseScore's recent files list.</value>
+  </data>
+  <data name="Actions.OpenRecentFile.Index" xml:space="preserve">
+    <value>Position in the list</value>
+  </data>
+  <data name="Actions.OpenRecentFile.NoFile" xml:space="preserve">
+    <value>The recent files list has no entry at that position.</value>
+  </data>
+  <data name="Actions.OpenRecentFile.NotFound" xml:space="preserve">
+    <value>File not found: {path}</value>
   </data>
   <data name="ConfigFlow.StepTitle" xml:space="preserve">
-    <value>My Plugin settings</value>
+    <value>MuseDeck settings</value>
   </data>
   <data name="ConfigFlow.StepDescription" xml:space="preserve">
-    <value>Settings used by the plugin's actions.</value>
+    <value>How MuseScore windows reach MuseDeck.</value>
   </data>
-  <data name="ConfigFlow.Greeting.Label" xml:space="preserve">
-    <value>Greeting</value>
+  <data name="ConfigFlow.Port.Label" xml:space="preserve">
+    <value>Bridge port</value>
   </data>
-  <data name="ConfigFlow.Greeting.Description" xml:space="preserve">
-    <value>The text the Show greeting action displays.</value>
+  <data name="ConfigFlow.Port.Description" xml:space="preserve">
+    <value>Local port MuseDeck listens on for the MuseDeck Bridge plugin. After changing it, reopen MuseScore.</value>
   </data>
-  <data name="ConfigFlow.Errors.NoGreeting" xml:space="preserve">
-    <value>Enter a greeting.</value>
+  <data name="ConfigFlow.Errors.InvalidPort" xml:space="preserve">
+    <value>Enter a port between 1024 and 65535.</value>
+  </data>
+  <data name="WidgetTypes.ScoreInfo.Name" xml:space="preserve">
+    <value>MuseScore score</value>
+  </data>
+  <data name="WidgetTypes.ScoreInfo.Description" xml:space="preserve">
+    <value>Shows the open score with play, stop, note input and palettes buttons, or opens the most recent score.</value>
+  </data>
+  <data name="Actions.ShowPalettes.Name" xml:space="preserve">
+    <value>Show palettes</value>
+  </data>
+  <data name="Actions.ShowPalettes.Description" xml:space="preserve">
+    <value>Opens MuseScore's palettes, or one of them, on this deck. Exit goes back.</value>
+  </data>
+  <data name="Actions.ShowPalettes.Palette.Label" xml:space="preserve">
+    <value>Palette</value>
+  </data>
+  <data name="Actions.ShowPalettes.Palette.Description" xml:space="preserve">
+    <value>The palette to open. Leave empty for the list of palettes.</value>
+  </data>
+  <data name="Actions.ShowPalettes.Palette.Placeholder" xml:space="preserve">
+    <value>All palettes</value>
+  </data>
+  <data name="Actions.ShowPalettes.NotFound" xml:space="preserve">
+    <value>MuseScore's Palettes panel has no palette {name}.</value>
+  </data>
+  <data name="Actions.ShowPalettes.Unavailable" xml:space="preserve">
+    <value>No deck is connected to show the palettes on.</value>
+  </data>
+  <data name="Palettes.ProfileName" xml:space="preserve">
+    <value>MuseScore palettes</value>
+  </data>
+  <data name="Palettes.Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Palettes.More" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="Palettes.Exit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="Palettes.NotConnected" xml:space="preserve">
+    <value>MuseScore isn't connected</value>
+  </data>
+  <data name="Palettes.Unavailable" xml:space="preserve">
+    <value>Palettes unavailable. Restart MuseScore</value>
+  </data>
+  <data name="Palettes.NothingSelected" xml:space="preserve">
+    <value>Select something in the score first</value>
+  </data>
+  <data name="Palettes.Failed" xml:space="preserve">
+    <value>Not applied</value>
   </data>
 </root>

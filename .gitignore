@@ -76,6 +76,10 @@ connect.lock
 *.tar.gz
 *.rar
 
+tests/*
+tools/*
+docs/*
+
 # Maven
 pom.xml.tag
 pom.xml.releaseBackup
