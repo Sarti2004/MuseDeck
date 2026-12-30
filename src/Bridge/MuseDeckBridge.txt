@@ -7,7 +7,7 @@ MuseScore {
 
     title: "MuseDeck Bridge"
     description: "Connects this MuseScore to MuseDeck (Macro Deck)."
-    version: "0.8.0"
+    version: "0.9.0"
     requiresScore: false
 
     readonly property int port: 8094
@@ -53,6 +53,92 @@ MuseScore {
             duration: score.duration,
             pages: score.npages,
             measures: score.nmeasures
+        }
+    }
+
+    function predok(item, type) {
+        while (item && item.type !== type) {
+            item = item.parent
+        }
+        return item || null
+    }
+
+    function tempoAt(score, segment) {
+        // rewindToTick() crashes for some reason.
+        var place = segment
+        while (place && place.segmentType !== Segment.ChordRest) {
+            place = place.prevInMeasure
+        }
+        if (!place) {
+            place = segment
+            while (place && place.segmentType !== Segment.ChordRest) {
+                place = place.nextInMeasure
+            }
+        }
+        if (!place) {
+            return null
+        }
+
+        var cursor = score.newCursor()
+        cursor.rewindToTick(place.tick)
+        return cursor.tempo
+    }
+
+    function scorePosition() {
+        var score = curScore
+        if (!score) {
+            return null
+        }
+
+        var input = score.newCursor()
+        input.inputStateMode = 1 // Cursor.INPUT_STATE_SYNC_WITH_SCORE; moving it would move it in MuseScore.
+        var segment = input.segment
+        var measure = input.measure
+        var track = segment ? input.track : -1
+        var tempo = input.tempo
+        var lastMeasure = null
+        var staff = track < 0 ? -1 : Math.floor(track / 4)
+        var lastStaff = staff
+
+        var selection = score.selection
+        if (selection.isRange) {
+            segment = selection.startSegment
+            measure = predok(segment, Element.MEASURE)
+            staff = selection.startStaff
+            lastStaff = selection.endStaff - 1
+
+            var last = selection.endSegment
+            var end = last ? last.tick : 0
+            while (last && last.tick >= end) {
+                last = last.prev
+            }
+            lastMeasure = last ? predok(last, Element.MEASURE) : score.lastMeasure
+        } else if (selection.elements.length === 1) {
+            var item = selection.elements[0]
+            if (item.type !== Element.NOTE && item.type !== Element.REST) {
+                track = item.track
+                staff = track < 0 ? -1 : Math.floor(track / 4)
+                lastStaff = staff
+
+                var anchor = item.spanner ? item.spanner.startElement : item
+                segment = predok(anchor, Element.SEGMENT)
+                measure = predok(segment || anchor, Element.MEASURE)
+                tempo = segment ? tempoAt(score, segment) : null
+            }
+        }
+
+        var part = staff >= 0 && staff < score.nstaves ? score.staves[staff].part : null
+        var beat = segment ? segment.beat : null
+        return {
+            staff: staff < 0 ? null : staff + 1,
+            lastStaff: lastStaff < 0 ? null : lastStaff + 1,
+            // counts from 0, do not trust documentation.
+            measure: measure ? measure.no + 1 : null,
+            lastMeasure: lastMeasure ? lastMeasure.no + 1 : null,
+            beat: beat ? beat.numerator / beat.denominator : null,
+            voice: track < 0 ? null : track % 4 + 1,
+            tempo: tempo ? tempo * 60 : null,
+            part: part ? part.partName || part.longName : null
         }
     }
 
@@ -144,6 +230,9 @@ MuseScore {
                 return
             case "state":
                 send({ id: request.id, ok: true, version: root.version, score: scoreState() })
+                return
+            case "position":
+                send({ id: request.id, ok: true, version: root.version, position: scorePosition() })
                 return
             case "cmd":
                 if (!request.action) {

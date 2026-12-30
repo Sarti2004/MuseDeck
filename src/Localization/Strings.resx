@@ -133,4 +133,40 @@
   <data name="Palettes.Failed" xml:space="preserve">
     <value>Not applied</value>
   </data>
+  <data name="Variables.Staff.Name" xml:space="preserve">
+    <value>Staff</value>
+  </data>
+  <data name="Variables.Staff.Description" xml:space="preserve">
+    <value>The staff edited or selected</value>
+  </data>
+  <data name="Variables.Measure.Name" xml:space="preserve">
+    <value>Measure</value>
+  </data>
+  <data name="Variables.Measure.Description" xml:space="preserve">
+    <value>The measure edited or selected.</value>
+  </data>
+  <data name="Variables.Beat.Name" xml:space="preserve">
+    <value>Beat</value>
+  </data>
+  <data name="Variables.Beat.Description" xml:space="preserve">
+    <value>The beat edited, or where selection starts.</value>
+  </data>
+  <data name="Variables.Voice.Name" xml:space="preserve">
+    <value>Voice</value>
+  </data>
+  <data name="Variables.Voice.Description" xml:space="preserve">
+    <value>The voice edited or selected.</value>
+  </data>
+  <data name="Variables.Tempo.Name" xml:space="preserve">
+    <value>Tempo</value>
+  </data>
+  <data name="Variables.Tempo.Description" xml:space="preserve">
+    <value>The tempo at the current position.</value>
+  </data>
+  <data name="Variables.PartName.Name" xml:space="preserve">
+    <value>Part name</value>
+  </data>
+  <data name="Variables.PartName.Description" xml:space="preserve">
+    <value>Part name.</value>
+  </data>
 </root>

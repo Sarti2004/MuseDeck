@@ -82,6 +82,9 @@ internal sealed class BridgeServer(ILogger logger) : IAsyncDisposable
 	public Task<BridgeResponse> GetStateAsync(CancellationToken cancellationToken) =>
 		SendAsync(new BridgeRequest(0, "state"), cancellationToken);
 
+	public Task<BridgeResponse> GetPositionAsync(CancellationToken cancellationToken) =>
+		SendAsync(new BridgeRequest(0, "position"), cancellationToken);
+
 	public Task<BridgeResponse> GetPalettesAsync(CancellationToken cancellationToken) =>
 		SendAsync(new BridgeRequest(0, "palettes"), cancellationToken);
 
@@ -304,7 +307,7 @@ internal sealed class BridgeServer(ILogger logger) : IAsyncDisposable
 
 		if (message.Id is { } id)
 		{
-			bridge.Complete(id, new BridgeResponse(id, message.Ok, message.Error, message.Version, message.Score, message.Palettes));
+			bridge.Complete(id, new BridgeResponse(id, message.Ok, message.Error, message.Version, message.Score, message.Palettes, message.Position));
 		}
 	}
 
@@ -405,6 +408,7 @@ internal sealed class BridgeServer(ILogger logger) : IAsyncDisposable
 		string? Version,
 		BridgeScore? Score,
 		IReadOnlyList<BridgePalette>? Palettes,
+		BridgePosition? Position,
 		string? Instance,
 		bool Active,
 		double ActivatedAt);
@@ -429,7 +433,8 @@ internal sealed record BridgeResponse(
 	string? Error = null,
 	string? Version = null,
 	BridgeScore? Score = null,
-	IReadOnlyList<BridgePalette>? Palettes = null)
+	IReadOnlyList<BridgePalette>? Palettes = null,
+	BridgePosition? Position = null)
 {
 	public const string NothingSelected = "nothing-selected";
 	public const string PalettesChanged = "palettes-changed";
@@ -442,6 +447,16 @@ internal sealed record BridgePalette(string Name, IReadOnlyList<string> Items, I
 internal sealed record PaletteItem(int Palette, string PaletteName, int Index, string Name);
 
 internal sealed record BridgeScore(string? Name, string? Title, string? Composer, double Duration, int Pages, int Measures);
+
+internal sealed record BridgePosition(
+	int? Staff,
+	int? LastStaff,
+	int? Measure,
+	int? LastMeasure,
+	double? Beat,
+	int? Voice,
+	double? Tempo,
+	string? Part);
 
 internal sealed class BridgeUnavailableException(Exception? innerException = null)
 	: Exception("The MuseScore bridge is unavailable.", innerException);

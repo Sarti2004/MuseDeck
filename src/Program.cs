@@ -13,6 +13,7 @@ builder.Services
 	.AddSingleton<BridgeLauncher>()
 	.AddSingleton<ShortcutCatalog>()
 	.AddSingleton<MuseScoreState>()
+	.AddSingleton<ScorePosition>()
 	.AddSingleton<DeckSwitcher>();
 
 var plugin = builder
@@ -20,6 +21,7 @@ var plugin = builder
 	.UseLocalization(Strings.LocalizationCatalog)
 	.RegisterIntegration<PluginIntegration>()
 	.RegisterIntegration<MuseDeck.ScoreWidget.ScoreWidgetIntegration>()
+	.RegisterIntegration<MuseDeck.Variables.VariablesIntegration>()
 	.Build();
 
 await plugin.RunAsync();

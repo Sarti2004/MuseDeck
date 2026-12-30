@@ -21,6 +21,10 @@ The **MuseScore palettes** profile mirrors the Palettes panel of the MuseScore w
 
 **MuseScore score** shows the active window's score: title, composer, duration, page and bar counts, with Play, Stop, Note input and Palettes buttons. Palettes opens the **MuseScore palettes** profile on the deck it was pressed on.
 
+## Variables
+
+Note: Variables follow  cursor during note input and selection. With nothing selected they keep the last position. They don't follow playback.
+
 ## Settings
 
 **Bridge port** (default `8094`): the port MuseDeck listens on. After changing it, MuseDeck rewrites the installed bridge; reopen MuseScore.

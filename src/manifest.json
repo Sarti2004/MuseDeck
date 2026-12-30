@@ -36,7 +36,8 @@
   },
   "license": "MIT",
   "permissions": [
-    "host:config"
+    "host:config",
+    "host:variables"
   ],
   "compatibility": {
     "macroDeck": ">=3.0.0"
