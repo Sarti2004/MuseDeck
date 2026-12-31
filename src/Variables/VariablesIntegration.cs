@@ -20,6 +20,8 @@ internal sealed class VariablesIntegration(ScorePosition position, ILogger logge
 		new("voice", VariableType.Numeric, Strings.Variables.Voice.Name(), Strings.Variables.Voice.Description(), p => p.Voice),
 		new("tempo", VariableType.Numeric, Strings.Variables.Tempo.Name(), Strings.Variables.Tempo.Description(), p => Round(p.Tempo)),
 		new("part-name", VariableType.Text, Strings.Variables.PartName.Name(), Strings.Variables.PartName.Description(), p => p.Part),
+		new("selected-duration", VariableType.Text, Strings.Variables.SelectedDuration.Name(), Strings.Variables.SelectedDuration.Description(), p => DurationName.Of(p.SelectedDuration)),
+		new("selected-dots", VariableType.Numeric, Strings.Variables.SelectedDots.Name(), Strings.Variables.SelectedDots.Description(), p => DurationName.Dots(p.SelectedDuration)),
 	];
 
 	private readonly ILogger _logger = logger.ForContext<VariablesIntegration>();

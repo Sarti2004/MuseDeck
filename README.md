@@ -23,7 +23,7 @@ The **MuseScore palettes** profile mirrors the Palettes panel of the MuseScore w
 
 ## Variables
 
-Note: Variables follow  cursor during note input and selection. With nothing selected they keep the last position. They don't follow playback.
+Note: Variables follow  cursor during note input and selection. With nothing selected they keep the last position (except `musescore_selected_duration` and `musescore_selected_dots`, which need selected notes or rests). They don't follow playback.
 
 ## Settings
 

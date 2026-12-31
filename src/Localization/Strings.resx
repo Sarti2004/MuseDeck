@@ -169,4 +169,16 @@
   <data name="Variables.PartName.Description" xml:space="preserve">
     <value>Part name.</value>
   </data>
+  <data name="Variables.SelectedDuration.Name" xml:space="preserve">
+    <value>Selected duration</value>
+  </data>
+  <data name="Variables.SelectedDuration.Description" xml:space="preserve">
+    <value>The duration of the selected note or rest, without dots</value>
+  </data>
+  <data name="Variables.SelectedDots.Name" xml:space="preserve">
+    <value>Selected dots</value>
+  </data>
+  <data name="Variables.SelectedDots.Description" xml:space="preserve">
+    <value>The number of dots of the selected note or rest</value>
+  </data>
 </root>

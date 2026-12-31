@@ -7,7 +7,7 @@ MuseScore {
 
     title: "MuseDeck Bridge"
     description: "Connects this MuseScore to MuseDeck (Macro Deck)."
-    version: "0.9.0"
+    version: "0.10.0"
     requiresScore: false
 
     readonly property int port: 8094
@@ -84,6 +84,31 @@ MuseScore {
         return cursor.tempo
     }
 
+    
+    function selectedDuration(selection) {
+        var items = selection.elements
+        var count = items.length
+        // reading a very large selection would be slow
+        if (count > 50) {
+            return null
+        }
+
+        var shared = null
+        for (var i = 0; i < count; i++) {
+            var item = items[i]
+            if (item.type !== Element.NOTE && item.type !== Element.REST) {
+                continue
+            }
+
+            var duration = (item.type === Element.NOTE ? item.parent : item).duration
+            if (shared && duration.numerator * shared.denominator !== shared.numerator * duration.denominator) {
+                return null
+            }
+            shared = { numerator: duration.numerator, denominator: duration.denominator }
+        }
+        return shared
+    }
+
     function scorePosition() {
         var score = curScore
         if (!score) {
@@ -138,7 +163,8 @@ MuseScore {
             beat: beat ? beat.numerator / beat.denominator : null,
             voice: track < 0 ? null : track % 4 + 1,
             tempo: tempo ? tempo * 60 : null,
-            part: part ? part.partName || part.longName : null
+            part: part ? part.partName || part.longName : null,
+            selectedDuration: selectedDuration(selection)
         }
     }
 

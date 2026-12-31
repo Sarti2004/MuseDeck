@@ -456,7 +456,10 @@ internal sealed record BridgePosition(
 	double? Beat,
 	int? Voice,
 	double? Tempo,
-	string? Part);
+	string? Part,
+	BridgeDuration? SelectedDuration = null);
+
+internal sealed record BridgeDuration(int Numerator, int Denominator);
 
 internal sealed class BridgeUnavailableException(Exception? innerException = null)
 	: Exception("The MuseScore bridge is unavailable.", innerException);
