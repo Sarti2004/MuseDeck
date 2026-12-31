@@ -3,7 +3,7 @@
   "manifestVersion": 1,
   "id": "com.sarti2004.musedeck",
   "name": "MuseDeck",
-  "version": "1.0.1-beta.10",
+  "version": "1.0.1",
   "description": "Control MuseScore from Macro Deck",
   "homepage": "https://github.com/Sarti2004/MuseDeck",
   "repository": "https://github.com/Sarti2004/MuseDeck.git",
